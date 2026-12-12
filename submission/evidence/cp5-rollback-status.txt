@@ -1,0 +1,17 @@
+# 2026-12-12T15:31:39Z
+$ time python src/run.py rollback --to-version 2 --reason "Regression sau override: score 85.0% -> 56.7%, json_valid 95% -> 90%" --ticket INC-2603771
+Đã rollback: production -> v2 (release rel-050cbfa8ab)
+elapsed: 0.91 s
+
+$ python src/run.py status
+production -> v2 sha256:47a0eb5193d2c540 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:47a0eb5193d2c540 logix-mini release/bundles/v2.yaml | v2: thêm luật P1/P2/P3, luật escalate và ví dụ JSON (priority v1 chỉ đạt 40%) <- production
+  v3 sha256:aeb3ea4c08772492 logix-mini release/bundles/v3-hotfix.yaml | Tăng độ sáng tạo cho phần summary gửi khách
+
+Audit gần nhất:
+  2026-12-12T15:31:06+00:00 rel-d1e7caf9f2 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T15:31:12+00:00 rel-e036cee0d0 PASS         promoted           v2 -> production v2
+  2026-12-12T15:31:24+00:00 rel-8141f3f206 FAIL         blocked            v3 -> production v2
+  2026-12-12T15:31:36+00:00 rel-d3fb94541c FAIL         override-promoted  v3 -> production v3
+  2026-12-12T15:31:40+00:00 rel-050cbfa8ab ROLLBACK     rolled-back        v2 -> production v2

@@ -1,0 +1,5 @@
+# 2026-12-12T15:31:36Z
+$ python src/run.py eval --label production   # quan sát production sau override
+v3-hotfix.yaml [sha256:aeb3ea4c08772492] dataset ds-ebdb8f16b1
+  n=20 (chấm 20, coverage 100.0%) | score 56.7% [cat 70.0%, pri 40.0%, esc 60.0%] | json_valid 90.0% | tool_err 0.0% | p95 1117 ms | cost/item $0.000080
+  report: /Users/nguyenvanminh/Documents/AI Vinuni/Track 2/K5-Track2-DAY26-NguyenVanMinh-2A202603771-LLMOps-AgentOps-Release-Observability/submission/reports/eval-v3-hotfix-aeb3ea4c.json

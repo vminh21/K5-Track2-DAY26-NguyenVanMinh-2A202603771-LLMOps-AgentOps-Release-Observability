@@ -1,0 +1,25 @@
+$ python src/run.py release --candidate release/bundles/v2.yaml
+baseline : n=20 (chấm 20, coverage 100.0%) | score 63.3% [cat 85.0%, pri 40.0%, esc 65.0%] | json_valid 95.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+candidate: n=20 (chấm 20, coverage 100.0%) | score 85.0% [cat 90.0%, pri 80.0%, esc 85.0%] | json_valid 95.0% | tool_err 0.0% | p95 1117 ms | cost/item $0.000080
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          0.9500 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.2167 <= 0.02
+  [OK ] p95_latency_ratio        1.0402 <= 1.3
+  [OK ] cost_ratio               1.2500 <= 2.0
+
+=> PROMOTED | release rel-e036cee0d0 | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-e036cee0d0-baseline.json', 'candidate': 'submission/reports/rel-e036cee0d0-candidate.json', 'gate': 'submission/reports/rel-e036cee0d0-gate.json'}
+
+$ pytest -q -k release
+4 passed, 9 deselected in 0.23s
+
+$ python src/run.py status
+production -> v2 sha256:47a0eb5193d2c540 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:47a0eb5193d2c540 logix-mini release/bundles/v2.yaml | v2: thêm luật P1/P2/P3, luật escalate và ví dụ JSON (priority v1 chỉ đạt 40%) <- production
+
+Audit gần nhất:
+  2026-12-12T15:31:06+00:00 rel-d1e7caf9f2 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T15:31:12+00:00 rel-e036cee0d0 PASS         promoted           v2 -> production v2

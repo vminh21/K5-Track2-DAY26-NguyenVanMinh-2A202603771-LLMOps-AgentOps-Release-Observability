@@ -1,0 +1,19 @@
+$ python src/run.py drift
+category      của bạn   cao điểm
+  giao_tre       25.0%    57.5%
+  hang_hong      30.0%     5.0%
+  sai_dia_chi    20.0%    17.5%
+  hoan_tien      10.0%    10.0%
+  khac           15.0%    10.0%
+PSI = 0.7422 -> drift
+
+$ python src/run.py eval --label production --dataset peak --out submission/reports/eval-v2-peak.json
+v2.yaml [sha256:47a0eb5193d2c540] dataset ds-9990a08099
+  n=20 (chấm 20, coverage 100.0%) | score 83.3% [cat 80.0%, pri 85.0%, esc 85.0%] | json_valid 90.0% | tool_err 0.0% | p95 1119 ms | cost/item $0.000080
+  report: submission/reports/eval-v2-peak.json
+
+# đối chiếu: production v2 trên dữ liệu thường (report của lần promote rel-e036cee0d0-candidate.json)
+{'n': 20, 'score': 0.85, 'category_acc': 0.9, 'priority_acc': 0.8, 'escalate_acc': 0.85, 'json_valid_rate': 0.95, 'tool_error_rate': 0.0, 'p95_latency_ms': 1116.8, 'cost_per_item_usd': 8e-05}
+
+$ pytest -q tests/test_my_canary.py
+4 passed in 0.01s
