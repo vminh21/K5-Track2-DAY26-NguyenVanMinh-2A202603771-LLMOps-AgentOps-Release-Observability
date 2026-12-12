@@ -1,0 +1,14 @@
+$ pytest -q -k digest
+3 passed, 10 deselected in 0.01s
+
+$ python src/run.py init
+Đã đăng ký v1 (sha256:417e8368e80dc27a) và gắn nhãn production.
+
+$ python src/run.py eval --label production
+v1.yaml [sha256:417e8368e80dc27a] dataset ds-ebdb8f16b1
+  n=20 (chấm 20, coverage 100.0%) | score 63.3% [cat 85.0%, pri 40.0%, esc 65.0%] | json_valid 95.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+  report: /Users/nguyenvanminh/Documents/AI Vinuni/Track 2/K5-Track2-DAY26-NguyenVanMinh-2A202603771-LLMOps-AgentOps-Release-Observability/submission/reports/eval-v1-417e8368.json
+
+$ python src/run.py status
+production -> v1 sha256:417e8368e80dc27a (release/bundles/v1.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production <- production

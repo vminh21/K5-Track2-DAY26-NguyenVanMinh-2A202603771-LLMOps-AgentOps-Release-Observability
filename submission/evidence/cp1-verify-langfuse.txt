@@ -1,0 +1,23 @@
+# GET /api/public/v2/observations?fields=core,basic,metadata&traceId=... (root span)
+Ex1 runner.run() KHÔNG bọc propagate_attributes
+  trace e765bbf1d7b331dc0422e3e85b6c6bdb root='invocation [hello_app]'
+  trace.name=None tags=None metadata.example=None
+Ex2 runner.run_async() trong propagate_attributes
+  trace 12a7dbdc4c3a9ab1f3b1528adbde6c4f root='invocation [hello_app]'
+  trace.name='hello-agent-request' tags=['google-adk', 'cookbook'] metadata.example='named-trace'
+Thí nghiệm: runner.run() (sync) trong propagate_attributes — scratch/cp1_sync_run_check.py
+  trace 958ae7c10215f71d7723debe6bae83ea root='invocation [hello_app]'
+  trace.name='sync-run-test' tags=['google-adk', 'sync-run-test'] metadata.example='sync-run'
+
+# GET /api/public/v3/scores?traceId=75c74d34685d16a2f24eb216ef5568bb
+  user-feedback = 1 (NUMERIC, source API, 2026-12-12T15:29:28.031Z)
+
+# google-adk 2.16.1: Runner.run() source (trích)
+# A new thread starts with empty contextvars. Run it in a copy of the
+    # caller's so the invocation joins the caller's OpenTelemetry trace instead
+    # of starting a disconnected one.
+    thread = create_thread(contextvars.copy_context().run, _asyncio_thread_main)
+    thread.start()
+
+    exhausted = False
+    agent_error: Ba

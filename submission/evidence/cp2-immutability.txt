@@ -1,0 +1,10 @@
+$ sed -i "s/temperature: 0.2/temperature: 0.3/" release/bundles/v1.yaml   # thử sửa bundle đã đăng ký
+ release/bundles/v1.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ python src/run.py eval --label production
+File release/bundles/v1.yaml đã bị sửa sau khi đăng ký: digest sha256:f749318531a3be89 khác sha256:417e8368e80dc27a trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
+exit=1
+$ git checkout -- release/bundles/v1.yaml   # hoàn tác
+$ python src/run.py status
+production -> v1 sha256:417e8368e80dc27a (release/bundles/v1.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production <- production
