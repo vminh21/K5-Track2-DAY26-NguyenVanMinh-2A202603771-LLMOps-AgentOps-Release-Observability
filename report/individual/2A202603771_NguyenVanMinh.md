@@ -142,7 +142,7 @@ Kết quả: agent luôn gọi `say_hello` và trả lời "Hello Langfuse 👋"
   2. Branch protection: check `eval-gate` là **required**, không merge PR đỏ; PR đổi `params` cần reviewer thứ hai.
   3. Override bắt buộc qua canary + auto-rollback theo metric production. Thêm `policy_version` mới (gate-v2) nếu đổi ngưỡng.
   4. Khi đổi một tham số cho "phần summary", tách thành cấu hình riêng (ví dụ tách bước sinh summary) thay vì đổi temperature toàn cục.
-- **Link PR có check `eval-gate` đỏ:** `<điền link PR v3-hotfix>`. Ảnh: `submission/evidence/cp5-pr-red.png`.
+- **Link PR có check `eval-gate` đỏ:** https://github.com/vminh21/K5-Track2-DAY26-NguyenVanMinh-2A202603771-LLMOps-AgentOps-Release-Observability/pull/2 (check `eval-gate / gate (pull_request)` thất bại. Log CI: 13 test pass; `baseline v2 sha256:47a0eb5193d2c540`, `candidate v3-hotfix.yaml sha256:aeb3ea4c08772492`, GATE FAIL ở `json_valid_rate 0.90` và `score_drop 0.2833`, exit code 1). PR đã **đóng, không merge**. Ảnh: `submission/evidence/cp5-pr-red.jpg`.
 
 ## 7. Bonus
 
